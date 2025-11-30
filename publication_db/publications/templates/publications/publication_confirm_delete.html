@@ -1,0 +1,40 @@
+{% extends 'publications/base.html' %}
+
+{% block title %}Удаление публикации{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Подтверждение удаления</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-danger">
+                    <h5>Внимание!</h5>
+                    <p>Вы собираетесь удалить публикацию. Это действие нельзя отменить.</p>
+                </div>
+
+                <div class="publication-info border p-3 mb-3">
+                    <h5>{{ publication.title }}</h5>
+                    <p class="mb-1"><strong>Авторы:</strong> 
+                        {% for author in publication.authors.all %}
+                            {{ author }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </p>
+                    <p class="mb-1"><strong>Издание:</strong> {{ publication.issue.outlet.name }}</p>
+                    <p class="mb-0"><strong>Страницы:</strong> {{ publication.start_page }}—{{ publication.end_page }}</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">Да, удалить публикацию</button>
+                        <a href="{% url 'publication_detail' publication.pk %}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

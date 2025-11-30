@@ -1,0 +1,55 @@
+{% extends 'publications/base.html' %}
+
+{% block title %}
+    {% if publication %}Редактирование {{ publication.title }}{% else %}Создание новой публикации{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    {% if publication %}Редактирование публикации{% else %}Создание новой публикации{% endif %}
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>Функционал в разработке</h5>
+                    <p>Полный функционал создания и редактирования публикаций временно доступен только через админ-панель.</p>
+                    <p>Вы можете:</p>
+                    <ul>
+                        <li>Создать публикацию через <a href="/admin/publications/publication/add/" class="alert-link">админ-панель</a></li>
+                        <li>Редактировать существующие публикации в <a href="/admin/publications/publication/" class="alert-link">списке публикаций админки</a></li>
+                        <li>Вернуться к <a href="{% url 'publication_list' %}" class="alert-link">списку публикаций</a></li>
+                    </ul>
+                </div>
+
+                {% if publication %}
+                <div class="current-publication border p-3 mb-3">
+                    <h5>Текущая публикация:</h5>
+                    <p><strong>Название:</strong> {{ publication.title }}</p>
+                    <p><strong>Авторы:</strong> 
+                        {% for author in publication.authors.all %}
+                            {{ author }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </p>
+                    <p><strong>Издание:</strong> {{ publication.issue.outlet.name }}</p>
+                </div>
+                {% endif %}
+
+                <div class="d-grid gap-2">
+                    <a href="/admin/publications/publication/{% if publication %}{{ publication.pk }}/change/{% else %}add/{% endif %}" 
+                       class="btn btn-primary">
+                        Перейти в админ-панель
+                    </a>
+                    <a href="{% if publication %}{% url 'publication_detail' publication.pk %}{% else %}{% url 'publication_list' %}{% endif %}" 
+                       class="btn btn-secondary">
+                        Отмена
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
